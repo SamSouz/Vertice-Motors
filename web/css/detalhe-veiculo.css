@@ -1,0 +1,683 @@
+
+/* ==========================================
+   VERTICE MOTORS
+   PAGINA INDIVIDUAL DO VEICULO
+   DESIGN PREMIUM - RESPONSIVO
+========================================== */
+
+.vehicle-detail {
+    --detail-bg: #101113;
+    --detail-surface: #181a1d;
+    --detail-border: rgba(255,255,255,.09);
+    --detail-gold: #d4ad62;
+    --detail-muted: #a3a3a3;
+
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 30px 5% 90px;
+    color: #fff;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   CABECALHO
+========================================== */
+
+.site-header {
+    width: 100%;
+    height: 90px;
+    min-height: 90px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    background: #101113;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.site-header .header-container {
+    width: 100%;
+    max-width: 1600px;
+    height: 90px;
+    min-height: 90px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.site-header .header-container > a {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.site-header .logo {
+    display: block;
+    width: 190px;
+    max-width: 190px;
+    height: 65px;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.site-header .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 38px;
+    margin: 0;
+    padding: 0;
+}
+
+.site-header .main-nav a {
+    color: #e5e5e5;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.site-header .main-nav a:hover {
+    color: var(--detail-gold);
+}
+
+/* ==========================================
+   BARRA SUPERIOR
+========================================== */
+
+.detail-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 12px 0 28px;
+}
+
+.back-link {
+    color: var(--detail-gold);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: color .3s ease;
+}
+
+.back-link:hover {
+    color: #fff;
+}
+
+.back-link span {
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+.detail-reference {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.detail-reference span {
+    color: var(--detail-gold);
+    padding: 0 8px;
+}
+
+/* ==========================================
+   APRESENTACAO PRINCIPAL
+========================================== */
+
+.vehicle-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(360px, 1fr);
+    width: 100%;
+    min-height: 590px;
+    gap: 0;
+    background: #151619;
+    border: 1px solid var(--detail-border);
+    overflow: hidden;
+}
+
+.vehicle-hero-image {
+    position: relative;
+    width: 100%;
+    min-height: 590px;
+    overflow: hidden;
+    background: #202124;
+}
+
+/* IMAGEM SEM CORTAR O VEICULO */
+
+.vehicle-hero-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #202124;
+    transition: transform .8s ease;
+}
+
+.vehicle-hero-image:hover img {
+    transform: scale(1.025);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.02) 55%,
+        rgba(16,17,19,.25) 100%
+    );
+    pointer-events: none;
+}
+
+.image-caption {
+    position: absolute;
+    left: 32px;
+    bottom: 28px;
+    color: rgba(255,255,255,.85);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+/* ==========================================
+   INFORMACOES DO VEICULO
+========================================== */
+
+.vehicle-hero-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    /* ESPACAMENTO INFERIOR AUMENTADO */
+    padding: 55px 48px 75px;
+
+    background: linear-gradient(145deg,#1b1c1f,#121315);
+    box-sizing: border-box;
+}
+
+.vehicle-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--detail-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.eyebrow-line {
+    width: 30px;
+    height: 1px;
+    background: var(--detail-gold);
+}
+
+.vehicle-title {
+    margin: 22px 0 5px;
+    color: #fff;
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.vehicle-version {
+    margin: 10px 0 25px;
+    color: #a7a7a7;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b7d7bd;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.availability-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #72bd82;
+    box-shadow: 0 0 10px rgba(114,189,130,.5);
+}
+
+.hero-divider {
+    width: 100%;
+    height: 1px;
+    margin: 32px 0;
+    background: var(--detail-border);
+}
+
+.price-caption {
+    color: #929292;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.vehicle-price {
+    margin-top: 12px;
+    color: var(--detail-gold);
+    font-size: clamp(30px, 3vw, 43px);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.price-note {
+    margin: 10px 0 27px;
+    color: #898989;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.contact-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 19px 22px;
+    border: 1px solid var(--detail-gold);
+    background: var(--detail-gold);
+    color: #111;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    box-sizing: border-box;
+    transition: all .3s ease;
+}
+
+.contact-button:hover {
+    background: transparent;
+    color: var(--detail-gold);
+}
+
+.button-arrow {
+    font-size: 19px;
+}
+
+.contact-note {
+    margin-top: 14px;
+    color: #777;
+    text-align: center;
+    font-size: 11px;
+}
+
+/* ==========================================
+   DESCRICAO DO VEICULO
+========================================== */
+
+.vehicle-overview {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 90px;
+    align-items: center;
+    padding: 95px 0 85px;
+    border-bottom: 1px solid var(--detail-border);
+}
+
+.section-kicker {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--detail-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(30px, 3vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.section-heading h2 span {
+    color: var(--detail-gold);
+}
+
+.vehicle-description {
+    padding-top: 15px;
+}
+
+.vehicle-description p {
+    margin: 0;
+    color: #b4b4b4;
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* ==========================================
+   FICHA TECNICA
+========================================== */
+
+.vehicle-specifications {
+    padding: 85px 0;
+}
+
+.specifications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 38px;
+}
+
+.specification-card {
+    position: relative;
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    background: linear-gradient(145deg,#1b1c1f,#151619);
+    border: 1px solid var(--detail-border);
+    box-sizing: border-box;
+    transition: border-color .3s ease, transform .3s ease;
+}
+
+.specification-card:hover {
+    border-color: rgba(212,173,98,.55);
+    transform: translateY(-3px);
+}
+
+.spec-icon {
+    position: absolute;
+    top: 22px;
+    right: 24px;
+    color: rgba(212,173,98,.45);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.spec-label {
+    margin-bottom: 12px;
+    color: #888;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.specification-card strong {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CHAMADA FINAL
+========================================== */
+
+.detail-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 50px;
+    background: linear-gradient(110deg,#202124,#17181a);
+    border: 1px solid var(--detail-border);
+    border-left: 3px solid var(--detail-gold);
+    box-sizing: border-box;
+}
+
+.detail-cta h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: clamp(22px, 2.5vw, 32px);
+}
+
+.detail-cta p {
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+}
+
+.cta-button {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 24px;
+    background: var(--detail-gold);
+    color: #111;
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: all .3s ease;
+}
+
+.cta-button:hover {
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.cta-button span {
+    font-size: 17px;
+}
+
+/* ==========================================
+   RODAPE
+========================================== */
+
+.site-footer {
+    margin-top: 0;
+}
+
+/* ==========================================
+   TELAS MENORES
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .vehicle-hero {
+        grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr);
+    }
+
+    .vehicle-hero-image {
+        min-height: 520px;
+    }
+
+    .vehicle-hero-info {
+        padding: 40px 30px 60px;
+    }
+
+    .vehicle-overview {
+        gap: 45px;
+    }
+}
+
+@media (max-width: 850px) {
+
+    .site-header,
+    .site-header .header-container {
+        height: 82px;
+        min-height: 82px;
+    }
+
+    .site-header .logo {
+        width: 165px;
+        max-width: 165px;
+        height: 58px;
+    }
+
+    .site-header .main-nav {
+        gap: 24px;
+    }
+
+    .vehicle-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .vehicle-hero-image {
+        min-height: 440px;
+    }
+
+    .vehicle-hero-info {
+        padding: 45px 45px 60px;
+    }
+
+    .vehicle-overview {
+        gap: 30px;
+    }
+
+    .detail-cta {
+        padding: 35px;
+    }
+}
+
+/* ==========================================
+   CELULARES
+========================================== */
+
+@media (max-width: 600px) {
+
+    .site-header,
+    .site-header .header-container {
+        height: 76px;
+        min-height: 76px;
+    }
+
+    .site-header .header-container {
+        padding: 0 5%;
+    }
+
+    .site-header .logo {
+        width: 135px;
+        max-width: 135px;
+        height: 52px;
+    }
+
+    .site-header .main-nav {
+        gap: 17px;
+    }
+
+    .site-header .main-nav a {
+        font-size: 11px;
+    }
+
+    .vehicle-detail {
+        padding: 20px 5% 60px;
+    }
+
+    .detail-topbar {
+        margin-bottom: 22px;
+    }
+
+    .detail-reference {
+        display: none;
+    }
+
+    .vehicle-hero-image {
+        min-height: 300px;
+    }
+
+    .vehicle-hero-info {
+        padding: 35px 25px 55px;
+    }
+
+    .vehicle-title {
+        font-size: 42px;
+    }
+
+    .vehicle-price {
+        font-size: 32px;
+    }
+
+    .vehicle-overview {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 65px 0;
+    }
+
+    .vehicle-description {
+        padding-top: 0;
+    }
+
+    .vehicle-description p {
+        font-size: 14px;
+    }
+
+    .specifications-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .vehicle-specifications {
+        padding: 60px 0;
+    }
+
+    .specification-card {
+        min-height: 135px;
+        padding: 19px;
+    }
+
+    .specification-card strong {
+        font-size: 15px;
+    }
+
+    .spec-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .detail-cta {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 30px 25px;
+    }
+
+    .cta-button {
+        width: 100%;
+        justify-content: space-between;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .site-header .logo {
+        width: 115px;
+        max-width: 115px;
+    }
+
+    .site-header .main-nav {
+        gap: 12px;
+    }
+
+    .site-header .main-nav a {
+        font-size: 10px;
+    }
+
+    .vehicle-title {
+        font-size: 35px;
+    }
+
+    .specification-card {
+        padding: 15px;
+    }
+
+    .specification-card strong {
+        font-size: 13px;
+    }
+}

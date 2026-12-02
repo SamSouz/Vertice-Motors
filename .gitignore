@@ -1,0 +1,12 @@
+/build/
+/dist/
+/dist_backup/
+/nbproject/private/
+/lib/*.jar
+*.war
+*.class
+.env
+.env.*
+/VerticeMotorsUploads/
+*.log
+.DS_Store
